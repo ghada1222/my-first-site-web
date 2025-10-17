@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <meta charset="utf-8">
+   <title>EspritBook University Library</title>
+
+   <style>
+      body {
+          background: linear-gradient(to bottom, #f0f8ff, #e6f2ff);
+          font-family: Arial, sans-serif;
+          color: #333;
+          margin: 0;
+          padding: 0;
+      }
+
+      header {
+          background-color: #4a90e2;
+          color: white;
+          text-align: center;
+          padding: 20px 0;
+      }
+
+      nav {
+          display: flex;
+          justify-content: center;
+          background: #50e3c2;
+          padding: 10px 0;
+      }
+
+      nav a {
+          margin: 0 15px;
+          padding: 10px 20px;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 5px;
+          color: white;
+          font-weight: bold;
+          text-decoration: none;
+          transition: 0.3s;
+      }
+
+      nav a:hover {
+          background: rgba(255, 255, 255, 0.5);
+          cursor: pointer;
+      }
+
+      h1, h5 {
+          text-align: center;
+      }
+
+      h1 {
+          color: #2c3e50;
+      }
+
+      h5 {
+          color: #555;
+      }
+
+      #books {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 20px;
+          padding: 20px 0;
+      }
+
+      #books img {
+          border-radius: 10px;
+          transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      #books img:hover {
+          transform: scale(1.1);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      }
+
+      input, select {
+          padding: 8px 10px;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+      }
+
+      button {
+          background: #4a90e2;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 5px;
+          transition: 0.3s;
+      }
+
+      button:hover {
+          background: #50e3c2;
+          cursor: pointer;
+      }
+
+      footer {
+          text-align: left;
+          padding: 20px;
+          background: #4a90e2;
+          color: white;
+      }
+   </style>
+</head>
+<body>
+   <header>
+       <img src="images/logoEspritBook.png" alt="Logo EspritBook" height="150" width="200">
+   </header>
+
+   <nav>
+       <a href="">Library</a>
+       <a href="">About</a>
+       <a href="">Contact</a>
+       <a href="">Dashboard</a>
+   </nav>
+
+   <h1>EspritBook University Library</h1>
+   <h5>Knowledge for students, Researchers, and Faculty members</h5>
+
+   <h1>Digital collections</h1>    
+   <div id="books">
+       <img src="images/product-item1.jpg" alt="book 1" height="200" width="150">
+       <img src="images/product-item2.jpg" alt="book 2" height="200" width="150">
+       <img src="images/product-item3.jpg" alt="book 3" height="200" width="150">
+       <img src="images/product-item4.jpg" alt="book 4" height="200" width="150">
+   </div>
+
+   <h5>Simple way of peace life. Great travel at desert. The lady beauty secret. Once upon a time.</h5>
+
+   <h1>About</h1>
+   <h5>EspritBook University Library is dedicated to supporting students and researchers by providing access to academic resources, digital collections, and study spaces. Our mission is to foster learning, innovation, and knowledge sharing within the academic community.</h5>
+
+   <h1>Contact</h1>
+   <h5>For inquiries, assistance, or research support.</h5>
+   <h5>Contact us at: <a href="">Library@esprit.tn</a></h5>
+   <h5>Esprit University Library</h5>
+   <h5>1,2 rue André Ampére - 2083</h5>
+   <h5>Technological Pole - El Ghazala</h5>
+
+   <h1>Add a New Book</h1>
+<form id="bookForm">
+   <div align="center">
+       <label for="bookTitle">Titre:</label>
+       <input type="text" placeholder="Enter book title" id="bookTitle" required minlength="3">
+      <span id="titleMsg"></span>
+   </div>
+   <br>
+
+   <div align="center">       
+       <label for="author">Author:</label>
+       <input type="text" placeholder="Enter author's name" id="author" name="author" required minlength="3" pattern="[A-Za-zÀ-ÿ\s]+" title="Seules les lettres et les espaces sont autorisés (minimum 3 caractères)">
+       <span id="authorMsg"></span>
+   </div>  
+   <br>
+
+   <div align="center">
+       <label for="pubDate">Publication Date:</label>
+       <input type="date" id="pubDate" name="pubDate">
+       <span id="dateMsg"></span>
+   </div>
+   <br>
+
+   <div align="center">
+       <label>Language:</label>
+       <input type="radio" id="Anglais" name="language" value="AN">
+       <label for="langAN">AN</label>
+       <input type="radio" id="langFR" name="language" value="FR">
+       <label for="langFR">FR</label>
+       <span id="langMsg"></span>
+   </div>
+   <br>
+
+   <div align="center">
+       <label for="status">Status:</label>
+       <select id="status" name="status">
+           <option value="Disponible">Disponible</option>
+           <option value="indisponible">indisponible</option>
+       </select> 
+       <span id="statusMsg"></span>     
+   </div>
+   <br>
+
+   <div align="center">
+       <label for="copies">Number of copies:</label>
+       <input type="number" placeholder="Enter number of copies" id="copies" name="copies" required min="1" step="1">
+       <span id="copiesMsg"></span>
+   </div>
+   <br>
+
+   <div align="center">
+       <label for="category">Category:</label>
+       <select id="category" name="category">
+           <option value="Science">Science</option>
+           <option value="Literature">Literature</option>
+           <option value="Technology">Technology</option>
+           <option value="History">History</option>
+           <option value="Arts">Arts</option>
+       </select>
+       <span id="categoryMsg"></span>
+   </div>
+   <br>
+
+   <div align="center">
+       <button type="submit">Add Book</button>
+   </div>
+</form>
+
+   <br>
+
+   <footer>
+       2023 EspritBook University Library - All rights Reserved
+   </footer>
+   <script src="js/jquery-1.11.0.min.js"></script>
+   <script src="js/plugins.js"></script>
+   <script src="js/addBook.js"></script>
+   <link rel="stylesheet" href="css/normalize.css">
+   <script src="js/addBook.js"></script>
+   <link href="css/coulour.css">
+
+</body>
+</html>
